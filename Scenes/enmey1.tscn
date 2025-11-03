@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://3kugx5jofxrt"]
+
+[ext_resource type="Script" uid="uid://bbw4r5pofsg44" path="res://Scenes/enmey_1.gd" id="1_5chrw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_63lt6"]
+size = Vector3(1, 1.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5chrw"]
+size = Vector3(1, 1.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgu3r"]
+albedo_color = Color(0.017732391, 0.017732391, 0.01773239, 1)
+
+[node name="Enemy1" type="CharacterBody3D" groups=["enemy"]]
+collision_layer = 16
+collision_mask = 27
+script = ExtResource("1_5chrw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_63lt6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_5chrw")
+surface_material_override/0 = SubResource("StandardMaterial3D_hgu3r")
+
+[node name="WaveTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]

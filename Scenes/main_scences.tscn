@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3 uid="uid://g6xn07kaqu6r"]
+
+[ext_resource type="Texture2D" uid="uid://beaqpv7k74gw6" path="res://green_texture4_dotgrid.png" id="1_jwfjg"]
+[ext_resource type="PackedScene" uid="uid://b0184f5ohbhc3" path="res://Scenes/player.tscn" id="1_ph6wc"]
+[ext_resource type="PackedScene" uid="uid://3kugx5jofxrt" path="res://Scenes/enmey1.tscn" id="3_gyo46"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lo6jr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gyo46"]
+albedo_color = Color(0.19281116, 0.33630067, 0.121062525, 1)
+albedo_texture = ExtResource("1_jwfjg")
+uv1_scale = Vector3(1.91, 1.91, 1.91)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lo6jr"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lo6jr"]
+energy_multiplier = 10.0
+
+[sub_resource type="Sky" id="Sky_ph6wc"]
+sky_material = SubResource("ProceduralSkyMaterial_lo6jr")
+
+[sub_resource type="Environment" id="Environment_jwfjg"]
+background_mode = 1
+background_color = Color(0.3374725, 0.46027708, 0.6311992, 1)
+sky = SubResource("Sky_ph6wc")
+ambient_light_source = 3
+ambient_light_color = Color(0.3372549, 0.45882353, 0.6313726, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gyo46"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p4set"]
+
+[node name="MainScences" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+mesh = SubResource("PlaneMesh_lo6jr")
+surface_material_override/0 = SubResource("StandardMaterial3D_gyo46")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground"]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_lo6jr")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.7071068, -0.579228, 0.40557978, 0, 0.5735764, 0.8191521, -0.7071068, -0.579228, 0.40557978, 7.3, 13.005, 7.3)
+fov = 33.7
+size = 8.772569
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_jwfjg")
+
+[node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("1_ph6wc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7219291, 0.033979833, 0)
+camera = NodePath("../Camera3D")
+
+[node name="Enemy1" parent="." node_paths=PackedStringArray("target_node") instance=ExtResource("3_gyo46")]
+transform = Transform3D(0.31, 0, 0, 0, 0.31, 0, 0, 0, 0.31, 2.3282, 0.024079144, -0.32522547)
+collision_mask = 23
+target_node = NodePath("../Player")
+move_speed = 0.3
+detection_range = 5.0
+attack_range = 0.5
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5063674, 0.18871683, 0)
+collision_layer = 8
+collision_mask = 25
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0.0018390417, -0.0017767847, 0)
+mesh = SubResource("SphereMesh_gyo46")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0.0018390417, -0.0017767847, 0)
+shape = SubResource("SphereShape3D_p4set")
